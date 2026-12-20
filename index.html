@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+</head>
+<body>
+<script>
+    const audio = new Audio("rickroll.mp3");
+    audio.preload = "auto";
+
+    window.onload = () => {
+        audio.play().catch(error => {
+            console.log("Autoplay blocked:", error);
+        });
+    };
+</script>
+</body>
+</html>
