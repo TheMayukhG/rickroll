@@ -1,20 +1,69 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title></title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>NEVER GONNA GIVE YOU UP // ASCII CRT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='18' font-weight='bold' fill='%2339FF14'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <style>
+    /* Critical styles prevent any non-black flash before stylesheet parses */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #39FF14;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<script>
-    const audio = new Audio("rickroll.mp3");
-    audio.preload = "auto";
+  <main class="crt-viewport" id="crt-viewport">
+    <div class="crt-stage" id="crt-stage">
+      <canvas id="glow-canvas" class="crt-layer crt-glow" aria-hidden="true"></canvas>
+      <canvas
+        id="ascii-canvas"
+        class="crt-layer crt-ascii"
+        role="img"
+        aria-label="Animated phosphor-green ASCII video of Rick Astley performing Never Gonna Give You Up"
+      ></canvas>
+      <div class="crt-layer crt-scanlines" aria-hidden="true"></div>
+      <div class="crt-layer crt-vignette" aria-hidden="true"></div>
+    </div>
 
-    window.onload = () => {
-        audio.play().catch(error => {
-            console.log("Autoplay blocked:", error);
-        });
-    };
-</script>
+    <video
+      id="source-video"
+      class="source-video"
+      src="assets/rickroll.mp4"
+      preload="auto"
+      loop
+      playsinline
+      aria-hidden="true"
+      tabindex="-1"
+    ></video>
+
+    <button
+      id="play-overlay"
+      class="play-overlay"
+      type="button"
+      hidden
+      aria-label="Click to play Never Gonna Give You Up with audio"
+    >
+      <span class="play-overlay-inner">
+        <span class="play-eyebrow">CRT // TERMINAL VIDEO FEED</span>
+        <span class="play-cta">CLICK TO PLAY<span class="play-cursor" aria-hidden="true">_</span></span>
+      </span>
+    </button>
+
+    <div class="hud-controls" id="hud-controls" role="region" aria-label="Playback controls">
+      <button id="toggle-play" class="hud-btn" type="button" aria-label="Pause playback">[PAUSE]</button>
+      <button id="toggle-mute" class="hud-btn" type="button" aria-label="Mute audio">[MUTE]</button>
+      <button id="toggle-fullscreen" class="hud-btn" type="button" aria-label="Enter fullscreen">[FULL]</button>
+    </div>
+
+    <p id="status-announcer" class="visually-hidden" aria-live="polite"></p>
+  </main>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
